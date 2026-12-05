@@ -1,0 +1,106 @@
+:root {
+  --bg: #0e0d0c;
+  --fg: #ece8e1;
+  --muted: #8c867d;
+  --accent: #e0a458;
+  --line: #2a2724;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 6vw;
+  background: rgba(14, 13, 12, 0.85); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-family: var(--serif); font-weight: 600; letter-spacing: 0.04em; font-size: 1.1rem; }
+nav a { margin-left: 2rem; font-size: 0.9rem; color: var(--muted); transition: color .2s; }
+nav a:hover { color: var(--fg); }
+
+/* Sections */
+section { padding: 6rem 6vw; max-width: 1300px; margin: 0 auto; }
+.section-title { font-family: var(--serif); font-weight: 400; font-size: 2rem; margin-bottom: 2.5rem; }
+
+/* Work list */
+.work { padding-top: 4rem; min-height: 80vh; }
+.intro { color: var(--muted); font-size: 0.9rem; letter-spacing: 0.05em; margin-bottom: 2.5rem; }
+.titles { list-style: none; }
+.titles li { line-height: 1.05; }
+.titles a {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5.5vw, 4.25rem);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+  transition: color .2s, opacity .2s;
+}
+/* Dim the other titles while one is hovered */
+.titles:hover a { opacity: 0.35; }
+.titles a:hover { opacity: 1; color: var(--accent); }
+
+/* Hover preview */
+.preview {
+  /* Pinned to the centre-right of the screen */
+  position: fixed; top: 50%; right: 6vw; transform: translateY(-50%); z-index: 20;
+  width: min(38vw, 560px); pointer-events: none;
+  opacity: 0; transition: opacity .2s;
+}
+.preview.show { opacity: 1; }
+.preview video {
+  width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #1a1816;
+  filter: grayscale(1) contrast(1.1); /* black & white — delete this line for colour */
+}
+.preview-caption { padding: 0.5rem 0.7rem; font-size: 0.85rem; background: var(--bg); }
+.preview-caption strong { display: block; font-weight: 500; }
+.preview-caption span { color: var(--muted); }
+
+/* Line from title to preview */
+.connector {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 15;
+  pointer-events: none; opacity: 0; transition: opacity .35s ease;
+}
+.connector.show { opacity: 1; }
+.connector line { stroke: #9a948b; stroke-width: 1.5; stroke-linecap: round; shape-rendering: geometricPrecision; }
+
+/* Touch screens have no hover: hide the preview and line */
+@media (hover: none) { .preview, .connector { display: none; } }
+
+/* About */
+.about-body { max-width: 40rem; }
+.about-body p { margin-bottom: 1.2rem; color: #cfc9bf; font-size: 1.05rem; }
+.tools { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.tools li { border: 1px solid var(--line); padding: 0.35rem 0.9rem; font-size: 0.85rem; color: var(--muted); }
+
+/* Contact */
+.contact { text-align: center; border-top: 1px solid var(--line); }
+.email { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.8rem); border-bottom: 1px solid var(--accent); }
+.links { margin-top: 2rem; }
+.links a { margin: 0 1rem; color: var(--muted); }
+.links a:hover { color: var(--fg); }
+
+footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; }
+
+/* Video modal */
+.modal {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(0, 0, 0, 0.92);
+  display: none; align-items: center; justify-content: center;
+}
+.modal.open { display: flex; }
+.frame { width: min(90vw, 1200px); aspect-ratio: 16 / 9; }
+.frame iframe { width: 100%; height: 100%; border: 0; }
+.close { position: absolute; top: 1.5rem; right: 2rem; background: none; border: 0; color: var(--fg); font-size: 1.5rem; cursor: pointer; }
+
+@media (max-width: 600px) {
+  nav a { margin-left: 1.2rem; }
+  section { padding: 4rem 6vw; }
+  .titles li { margin-bottom: 0.3rem; }
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siddharth Misra — Editor &amp; Filmmaker</title>
+  <meta name="description" content="Portfolio of Sid, a video editor and filmmaker based at SCAD.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="#" class="logo">Siddharth Misra</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ============ WORK ============
+       To add a project: copy one <li> line below.
+       - data-video: embed link for the video
+           YouTube: https://www.youtube.com/embed/VIDEO_ID
+           Vimeo:   https://player.vimeo.com/video/VIDEO_ID
+       - data-clip:  a short muted loop in the clips/ folder (see README)
+       - data-meta:  small caption shown under the thumbnail
+  -->
+  <section id="work" class="work">
+    <ul class="titles">
+      <li><a href="#" data-video="https://www.youtube.com/embed/VIDEO_ID_1" data-clip="clips/project-1.mp4" data-meta="Short Film · Director / Editor · 2026">Cooking Short</a></li>
+      <li><a href="#" data-video="https://www.youtube.com/embed/VIDEO_ID_2" data-clip="clips/project-2.mp4" data-meta="Trailer · Editor · 2026">PBS Trailer</a></li>
+      <li><a href="#" data-video="https://player.vimeo.com/video/VIDEO_ID_3" data-clip="clips/project-3.mp4" data-meta="Cinematographer · 2025">Project Title</a></li>
+    </ul>
+  </section>
+
+  <!-- Connector line from hovered title to the preview -->
+  <svg class="connector" id="connector" aria-hidden="true"><line id="connector-line"/></svg>
+
+  <!-- Hover preview (filled in by the script) -->
+  <div class="preview" id="preview" aria-hidden="true">
+    <video id="preview-clip" muted loop playsinline preload="auto"></video>
+    <div class="preview-caption"><strong id="preview-title"></strong><span id="preview-meta"></span></div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="about">
+    <h2 class="section-title">About</h2>
+    <div class="about-body">
+      <p>Currently working on a B.F.A. in Film/TV @ SCAD.</p>
+      <ul class="tools">
+        <li>Premiere Pro</li><li>DaVinci Resolve</li><li>After Effects</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact">
+    <a class="email" href="mailto:sidbrmisra@gmail.com">sidbrmisra@gmail.com</a>
+  </section>
+
+  <footer>© <span id="yr"></span> Siddharth Misra</footer>
+
+  <!-- Video pop-up -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <button class="close" aria-label="Close">✕</button>
+    <div class="frame"><iframe id="player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const player = document.getElementById('player');
+    const preview = document.getElementById('preview');
+    const pClip = document.getElementById('preview-clip');
+    const pTitle = document.getElementById('preview-title');
+    const pMeta = document.getElementById('preview-meta');
+
+    const connector = document.getElementById('connector');
+    const line = document.getElementById('connector-line');
+    let activeLink = null;
+
+    // Draw the line from the end of the hovered title to the left edge of the clip
+    function drawLine() {
+      if (!activeLink) return;
+      const t = activeLink.getBoundingClientRect();
+      const v = pClip.getBoundingClientRect();
+      line.setAttribute('x1', t.right + 16);
+      line.setAttribute('y1', t.top + t.height / 2);
+      line.setAttribute('x2', v.left - 16);
+      line.setAttribute('y2', v.top + v.height / 2);
+    }
+    window.addEventListener('scroll', drawLine, { passive: true });
+    window.addEventListener('resize', drawLine);
+
+    document.querySelectorAll('.titles a').forEach(link => {
+      // Preload clips so the hover feels instant
+      const pre = document.createElement('link');
+      pre.rel = 'preload'; pre.as = 'video'; pre.href = link.dataset.clip;
+      document.head.appendChild(pre);
+
+      link.addEventListener('mouseenter', () => {
+        if (!pClip.src.endsWith(link.dataset.clip)) pClip.src = link.dataset.clip;
+        pClip.currentTime = 0;
+        pClip.play().catch(() => {});
+        pTitle.textContent = link.textContent;
+        pMeta.textContent = link.dataset.meta || '';
+        preview.classList.add('show');
+        activeLink = link;
+        drawLine();
+        connector.classList.add('show');
+      });
+      link.addEventListener('mouseleave', () => {
+        preview.classList.remove('show');
+        connector.classList.remove('show');
+        activeLink = null;
+        pClip.pause();
+      });
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        preview.classList.remove('show');
+        const url = link.dataset.video;
+        player.src = url + (url.includes('?') ? '&' : '?') + 'autoplay=1';
+        modal.classList.add('open');
+      });
+    });
+
+    function closeModal() { modal.classList.remove('open'); player.src = ''; }
+    modal.addEventListener('click', e => { if (e.target !== player) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
