@@ -58,7 +58,7 @@ section { padding: 6rem 6vw; max-width: 1300px; margin: 0 auto; }
   width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #1a1816;
   filter: grayscale(1) contrast(1.1); /* black & white — delete this line for colour */
 }
-.preview-caption { padding: 0.5rem 0.7rem; font-size: 0.85rem; background: var(--bg); }
+.preview-caption { padding: 0.6rem 0 0; font-size: 0.85rem; }
 .preview-caption strong { display: block; font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .preview-caption span { color: var(--muted); }
 
