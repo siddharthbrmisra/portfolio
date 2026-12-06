@@ -44,7 +44,7 @@ section { padding: 6rem 6vw; max-width: 1300px; margin: 0 auto; }
 }
 /* Dim the other titles while one is hovered */
 .titles:hover a { opacity: 0.35; }
-.titles a:hover { opacity: 1; color: var(--accent); }
+.titles a:hover { opacity: 1; }
 
 /* Hover preview */
 .preview {
