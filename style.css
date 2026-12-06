@@ -4,7 +4,7 @@
   --muted: #8c867d;
   --accent: #e0a458;
   --line: #2a2724;
-  --serif: 'Fraunces', Georgia, serif;
+  --serif: 'Inter Tight', 'Inter', system-ui, sans-serif;
   --sans: 'Inter', system-ui, sans-serif;
 }
 
