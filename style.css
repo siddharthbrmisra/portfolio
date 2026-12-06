@@ -104,3 +104,6 @@ footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8r
   section { padding: 4rem 6vw; }
   .titles li { margin-bottom: 0.3rem; }
 }
+
+/* Top-right note */
+.header-note { font-size: 0.9rem; color: var(--muted); }
