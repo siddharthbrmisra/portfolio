@@ -36,7 +36,7 @@ section { padding: 6rem 6vw; max-width: 1300px; margin: 0 auto; }
 .titles li { line-height: 1.05; }
 .titles a {
   font-family: var(--serif);
-  font-size: clamp(2rem, 5.5vw, 4.25rem);
+  font-size: clamp(1.6rem, 4.2vw, 3.25rem);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.12em;
@@ -59,7 +59,7 @@ section { padding: 6rem 6vw; max-width: 1300px; margin: 0 auto; }
   filter: grayscale(1) contrast(1.1); /* black & white — delete this line for colour */
 }
 .preview-caption { padding: 0.5rem 0.7rem; font-size: 0.85rem; background: var(--bg); }
-.preview-caption strong { display: block; font-weight: 500; }
+.preview-caption strong { display: block; font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .preview-caption span { color: var(--muted); }
 
 /* Line from title to preview */
