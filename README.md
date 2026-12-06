@@ -37,4 +37,4 @@ ffmpeg -ss 00:00:12 -t 3 -i "Cooking Short.mov" -vf "scale=640:-2,hue=s=0" -an -
 
 Pick moments with movement and a clear subject: they read better than wide static shots at this size. Make the loop seamless by cutting on a matching frame or a hard cut.
 
-Placeholder test-pattern clips are in `clips/` — replace them with yours.
+Create a `clips/` folder in the repo for these.

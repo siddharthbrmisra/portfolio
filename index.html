@@ -31,9 +31,9 @@
   -->
   <section id="work" class="work">
     <ul class="titles">
-      <li><a href="#" data-video="https://www.youtube.com/embed/VIDEO_ID_1" data-clip="clips/project-1.mp4" data-meta="Short Film · Director / Editor · 2026">Cooking Short</a></li>
-      <li><a href="#" data-video="https://www.youtube.com/embed/VIDEO_ID_2" data-clip="clips/project-2.mp4" data-meta="Trailer · Editor · 2026">PBS Trailer</a></li>
-      <li><a href="#" data-video="https://player.vimeo.com/video/VIDEO_ID_3" data-clip="clips/project-3.mp4" data-meta="Cinematographer · 2025">Project Title</a></li>
+      <li><a href="#" data-video="" data-clip="" data-meta="">The Good Thief</a></li>
+      <li><a href="#" data-video="" data-clip="" data-meta="">Twelfth Night</a></li>
+      <li><a href="#" data-video="" data-clip="" data-meta="">Stretched Thin</a></li>
     </ul>
   </section>
 
@@ -97,11 +97,14 @@
 
     document.querySelectorAll('.titles a').forEach(link => {
       // Preload clips so the hover feels instant
-      const pre = document.createElement('link');
-      pre.rel = 'preload'; pre.as = 'video'; pre.href = link.dataset.clip;
-      document.head.appendChild(pre);
+      if (link.dataset.clip) {
+        const pre = document.createElement('link');
+        pre.rel = 'preload'; pre.as = 'video'; pre.href = link.dataset.clip;
+        document.head.appendChild(pre);
+      }
 
       link.addEventListener('mouseenter', () => {
+        if (!link.dataset.clip) return; // no clip yet: just the title highlight
         if (!pClip.src.endsWith(link.dataset.clip)) pClip.src = link.dataset.clip;
         pClip.currentTime = 0;
         pClip.play().catch(() => {});
@@ -120,8 +123,9 @@
       });
       link.addEventListener('click', e => {
         e.preventDefault();
-        preview.classList.remove('show');
         const url = link.dataset.video;
+        if (!url) return; // no video yet
+        preview.classList.remove('show');
         player.src = url + (url.includes('?') ? '&' : '?') + 'autoplay=1';
         modal.classList.add('open');
       });
